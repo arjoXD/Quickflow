@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>QuickFlow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-adj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-solid" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="currentColor" fill-opacity=".25"/></symbol>
+    <symbol id="i-null" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 3"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-precomp" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="13" height="13" rx="2"/><path d="M8 4.5h11a1.5 1.5 0 0 1 1.5 1.5v11"/></symbol>
+    <symbol id="i-paste" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="16" rx="2"/><path d="M9 5V3.5h6V5"/><path d="M8.5 17l3-3.5 2 2 2-2.5 2 4" /></symbol>
+    <symbol id="i-fill" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><rect x="8.5" y="8.5" width="7" height="7" rx="1" fill="currentColor" fill-opacity=".3"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="8" rx="1.5"/><path d="M12 4v16" stroke-dasharray="2 2.5"/></symbol>
+    <symbol id="i-seq" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="9" height="4" rx="1"/><rect x="8" y="10" width="9" height="4" rx="1"/><rect x="12.5" y="15.5" width="8" height="4" rx="1"/></symbol>
+    <symbol id="i-tile" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 5v14M20 5v14"/><path d="M7.5 12h9M7.5 12l2.5-2.5M7.5 12l2.5 2.5M16.5 12L14 9.5M16.5 12L14 14.5"/></symbol>
+    <symbol id="i-ease" viewBox="0 0 24 24"><path d="M3.5 19c6 0 4-14 8.5-14s2.500 14 8.500 14" /></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.500z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.500" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.500" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-plusminus" viewBox="0 0 24 24"><path d="M12 4v8M8 8h8M8 18h8"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 2h-15z"/><path d="M10 21.500h4"/></symbol>
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.500v8"/><path d="M7 6.500a8 8 0 1 0 10 0"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-discord" viewBox="0 0 24 24"><path d="M7 7.5c1.6-.8 3.2-1.2 5-1.2s3.4.4 5 1.2c1.5 2.4 2.300 5 2.400 8-1.300 1-2.600 1.600-4 2l-.9-1.600M7 7.500c-1.500 2.400-2.300 5-2.400 8 1.300 1 2.600 1.600 4 2l.9-1.600M8.500 15.500c2 .8 5 .8 7 0"/><circle cx="9.300" cy="12" r="1" fill="currentColor"/><circle cx="14.700" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-purge" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clean" viewBox="0 0 24 24"><path d="M19 4l1 1-5 5-1-1 5-5zM3 21l7-7 2 2-7 7H3v-2zM15 15l2-2M18 12l2-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-rename" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-version" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-footage" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-snapshot" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M17 21v-8H7v8M7 3v5h8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-unprecomp" viewBox="0 0 24 24"><rect x="3" y="3" width="11" height="11" rx="2" stroke-dasharray="2 2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M15 9l6-6m0 0h-4m4 0v4M9 15l-6 6m0 0h4m-4 0v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.600 0l3-3a4 4 0 0 0-5.600-5.600l-1 1M14 10a4 4 0 0 0-5.600 0l-3 3a4 4 0 0 0 5.600 5.600l1-1"/></symbol>
+    <symbol id="i-downgrade" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-compress" viewBox="0 0 24 24"><path d="M4 14h6m0 0v6m0-6L3 21M20 10h-6m0 0V4m0 6l7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="8" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <div class="head">
+    <div class="brand"><span class="logo"></span>QuickFlow</div>
+    <button class="gear" id="gear" title="Settings"><svg><use href="#i-gear"/></svg></button>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <div class="tab-pill" id="pill"></div>
+    <button class="tab active" data-tab="tools">Tools</button>
+    <button class="tab" data-tab="timer">Timer</button>
+    <button class="tab" data-tab="extra">Extra</button>
+  </div>
+
+  <div class="pages">
+    <!-- ================= TOOLS ================= -->
+    <div id="tab-tools" class="page">
+      <div class="label">Create</div>
+      <div class="tiles">
+        <button class="tile" data-act="adj"  title="Click: one layer for all selected. Shift+click: one per selected layer."><svg><use href="#i-adj"/></svg><span>Adjustment</span></button>
+        <button class="tile" data-act="tint" title="Click: one layer for all selected. Shift+click: one per selected layer."><svg><use href="#i-solid"/></svg><span>Solid</span></button>
+        <button class="tile" data-act="nullLayer" title="Click: one null, selected layers are parented to it. Shift+click: one null per layer."><svg><use href="#i-null"/></svg><span>Null</span></button>
+        <button class="tile" data-act="precomp" title="Click: pre-compose each selected layer. Shift+click: all selected together."><svg><use href="#i-precomp"/></svg><span>Precomp</span></button>
+        <button class="tile" data-act="unPrecomp" title="Extract all layers inside the selected pre-comp back into the parent comp."><svg><use href="#i-unprecomp"/></svg><span>Un-Precomp</span></button>
+        <button class="tile" data-act="paste" title="Paste the image from your clipboard into the comp. Shift+click: scale to fit the comp."><svg><use href="#i-paste"/></svg><span>Paste Image</span></button>
+      </div>
+
+      <div class="label">Layer</div>
+      <div class="tiles">
+        <button class="tile" data-act="fill" title="Scale selected layer(s) to cover the whole comp, centered."><svg><use href="#i-fill"/></svg><span>Fill</span></button>
+        <button class="tile" data-act="split" title="Split at the current time (Ctrl+Shift+D)."><svg><use href="#i-split"/></svg><span>Split</span></button>
+        <button class="tile" data-act="sequence" title="Place selected layers one after another. Shift+click: choose a gap/overlap in frames."><svg><use href="#i-seq"/></svg><span>Sequence</span></button>
+        <button class="tile" data-act="motionTile" title="Add Motion Tile (Output 400x400, Mirror Edges on)."><svg><use href="#i-tile"/></svg><span>Motion Tile</span></button>
+      </div>
+
+      <div class="label">Keyframes</div>
+      <div class="tiles">
+        <button class="tile" data-act="fit" title="Stretch keyframes so the first is at the layer start and the last at the layer end."><svg><use href="#i-fit"/></svg><span>Fit</span></button>
+        <button class="tile" data-act="ease" title="Easy Ease (F9) on selected keyframes."><svg><use href="#i-ease"/></svg><span>Ease</span></button>
+      </div>
+
+      <div class="label">Anchor Point</div>
+      <div class="anchor" id="anchorGrid"></div>
+    </div>
+
+    <!-- ================= TIMER ================= -->
+    <div id="tab-timer" class="page hidden">
+      <div class="card hero">
+        <div class="proj"><span id="dot" class="dot"></span><span id="pname">&nbsp;</span></div>
+        <div class="ring-wrap" id="ringWrap">
+          <svg class="ring" viewBox="0 0 120 120">
+            <circle class="ring-track" cx="60" cy="60" r="52"/>
+            <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="52"/>
+          </svg>
+          <div class="ring-center">
+            <div id="big" class="big">0:00:00</div>
+            <div id="today" class="small"></div>
+          </div>
+        </div>
+
+        <div id="extra" class="small extra"></div>
+
+        <button id="toggle" class="primary" data-act="toggle" title="Start / pause the work timer. Time is saved to the JSON automatically."><svg id="toggleIcon"><use href="#i-play"/></svg><span id="toggleLabel">Start</span></button>
+        <div class="split2">
+          <button class="chip" data-act="adjustTime" title="Add or subtract minutes on this project."><svg><use href="#i-plusminus"/></svg><span>Time</span></button>
+          <button class="chip" data-act="projects" title="All projects, history, merge, delete, settings, stats, export."><svg><use href="#i-list"/></svg><span>Projects</span></button>
+        </div>
+      </div>
+
+      <div class="label">Timers</div>
+      <button id="cd" class="row-btn" data-act="countdown" title="Normal countdown that beeps when time is up. Click again while it runs to cancel."><svg><use href="#i-bell"/></svg><span id="cdLabel">Countdown...</span></button>
+      <button id="quit" class="row-btn" data-act="saveQuit" title="Save the project and close After Effects after a number of minutes. Click again while it runs to cancel."><svg><use href="#i-power"/></svg><span id="quitLabel">Save &amp; Quit...</span></button>
+
+      <div id="status" class="status"></div>
+    </div>
+
+    <!-- ================= EXTRA ================= -->
+    <div id="tab-extra" class="page hidden">
+      <div class="label">Workflow &amp; Safety</div>
+      <div class="feature-group">
+        <button class="feature" data-act="purgeMemory" title="Instantly flush AE RAM and disk cache without the confirmation popup.">
+          <span class="f-ico"><svg><use href="#i-purge"/></svg></span>
+          <span class="f-text"><span class="f-name">One-Click Purge</span><span class="f-sub">Flush RAM &amp; disk cache</span></span>
+          <span class="f-action">PURGE</span>
+        </button>
+
+        <button class="feature" data-act="cleanProject" title="Remove all unused solids, files, and comps in 1 click to shrink your .aep file size.">
+          <span class="f-ico"><svg><use href="#i-clean"/></svg></span>
+          <span class="f-text"><span class="f-name">Clean Project</span><span class="f-sub">Remove unused footage</span></span>
+          <span class="f-action">CLEAN</span>
+        </button>
+
+        <button class="feature" data-act="snapshotProject" title="Create an instant timestamped copy of your .aep in a _Backups folder without interrupting your timeline.">
+          <span class="f-ico"><svg><use href="#i-snapshot"/></svg></span>
+          <span class="f-text"><span class="f-name">Instant Snapshot</span><span class="f-sub">Save backup to _Backups</span></span>
+          <span class="f-action">BACKUP</span>
+        </button>
+
+        <button class="feature" data-act="saveVersion" title="Save the project and keep a numbered copy (name_v001.aep, _v002 ...) in a _Versions folder. Turn on Auto Version Save in Settings for a schedule.">
+          <span class="f-ico"><svg><use href="#i-version"/></svg></span>
+          <span class="f-text"><span class="f-name">Save Version</span><span class="f-sub">Numbered copy in _Versions</span></span>
+          <span class="f-action">SAVE</span>
+        </button>
+
+        <button class="feature" data-act="footageFinder" title="Manage project footage: relink missing files, locate single items, delete unused footage, reveal in folder, and export reports.">
+          <span class="f-ico"><svg><use href="#i-footage"/></svg></span>
+          <span class="f-text"><span class="f-name">Footage Finder</span><span class="f-sub">Relink missing &amp; clean unused</span></span>
+          <span class="f-action">SCAN</span>
+        </button>
+
+        <button class="feature" id="btnOpenDowngrader" title="Downgrade After Effects projects (.aep) and presets (.ffx) to older AE versions.">
+          <span class="f-ico"><svg><use href="#i-downgrade"/></svg></span>
+          <span class="f-text"><span class="f-name">AEP &amp; FFX Downgrader</span><span class="f-sub">Open native downgrade tool</span></span>
+          <span class="f-action">OPEN</span>
+        </button>
+
+        <button class="feature" id="btnOpenCompressor" title="Fast HandBrake video compressor: compress heavy video layers or PC files to lightweight MP4/GIF with GPU acceleration, and auto-add back to comp.">
+          <span class="f-ico"><svg><use href="#i-compress"/></svg></span>
+          <span class="f-text"><span class="f-name">Video Compressor</span><span class="f-sub">Fast HandBrake GPU compression</span></span>
+          <span class="f-action">OPEN</span>
+        </button>
+      </div>
+
+      <div class="label">Integrations</div>
+      <div class="feature-group">
+        <button id="dToggle" class="feature" title="Show what you are working on in your Discord status (requires Discord Desktop or Legcord with arRPC — Discord Web in a browser does not support local IPC).">
+          <span class="f-ico"><svg><use href="#i-discord"/></svg></span>
+          <span class="f-text"><span class="f-name">Discord RPC</span><span class="f-sub"><span class="sdot" id="dDot"></span><span id="dStatusTxt">Off</span></span></span>
+          <span class="f-state" id="dState">OFF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ================= SETTINGS ================= -->
+    
+            <!-- ================= COMPRESSOR VIEW ================= -->
+      <div id="tab-compressor" class="page hidden">
+        <button class="backbtn" id="backCompressor"><svg><use href="#i-back"/></svg>Compressor</button>
+
+        <!-- FFmpeg Missing Auto-Install Banner -->
+        <div id="cmpInstallCard" class="cmp-install-card hidden">
+          <div class="cmp-install-icon">⚡</div>
+          <div class="cmp-install-title">HandBrake Video Engine Needed</div>
+          <div class="cmp-install-sub">One click to automatically set up the fast background video engine (no terminal needed!).</div>
+          <button class="cmp-btn-install" id="cmpBtnInstallFfmpeg">⬇ 1-Click Auto Setup (~25MB)</button>
+          <div id="cmpInstallProgress" class="cmp-install-prog hidden">
+            <div class="cmp-bar-wrap" style="margin-top:8px"><div id="cmpInstallBar" class="cmp-bar-fill"></div></div>
+            <span id="cmpInstallTxt">Setting up engine...</span>
+          </div>
+        </div>
+
+        <!-- Source Selection Tabs -->
+        <div class="cmp-source-tabs">
+          <button class="cmp-tab active" id="cmpTabComp">🎞️ Comp Layer</button>
+          <button class="cmp-tab" id="cmpTabFile">📁 From PC</button>
+        </div>
+
+        <!-- Selected Comp Layer Card -->
+        <div id="cmpCompCard" class="cmp-card">
+          <div class="cmp-card-head">
+            <span class="cmp-card-title">Comp Layer / Project Footage</span>
+            <button class="btn-xs" id="cmpRefreshLayer" title="Refresh selected layer">↻ Refresh</button>
+          </div>
+          <div id="cmpLayerInfo" class="cmp-info-text">
+            <span class="text-dim">Checking selected comp layer...</span>
+          </div>
+        </div>
+
+        <!-- File Picker / Drop Zone Card -->
+        <div id="cmpFileCard" class="cmp-card hidden">
+          <div class="cmp-dropzone" id="cmpDropZone">
+            <input type="file" id="cmpFileInput" accept="video/*,.mov,.mp4,.avi,.mkv,.m4v,.webm,.flv" style="display:none" />
+            <div class="cmp-drop-icon">📥</div>
+            <div class="cmp-drop-title">Drop video here or <span class="cmp-link">Browse</span></div>
+            <div class="cmp-drop-sub">MOV, MP4, AVI, MKV, ProRes</div>
+          </div>
+          <div id="cmpFileInfo" class="cmp-info-text hidden" style="margin-top:8px"></div>
+        </div>
+
+        <!-- 2 Simple Mode Options -->
+        <div class="section-label">Select Export Mode</div>
+        <div class="cmp-modes">
+          <!-- Option 1: For After Effects -->
+          <div class="cmp-mode active" id="cmpModeAe" data-mode="ae">
+            <div class="cmp-mode-icon">⚡</div>
+            <div class="cmp-mode-content">
+              <div class="cmp-mode-title-row">
+                <span class="cmp-mode-title">For After Effects</span>
+                <span class="cmp-mode-badge ae">FAST PROXY</span>
+              </div>
+              <div class="cmp-mode-desc">Ultra-fast GPU encode for smooth, lag-free timeline playback.</div>
+              <span class="cmp-mode-subtag ae">✓ Auto-Adds to Comp</span>
+            </div>
+          </div>
+
+          <!-- Option 2: For Discord -->
+          <div class="cmp-mode" id="cmpModeDiscord" data-mode="discord">
+            <div class="cmp-mode-icon">💬</div>
+            <div class="cmp-mode-content">
+              <div class="cmp-mode-title-row">
+                <span class="cmp-mode-title">For Discord</span>
+                <span class="cmp-mode-badge discord">&lt;20MB</span>
+              </div>
+              <div class="cmp-mode-desc">Guaranteed strictly under 20MB for Discord free chat upload.</div>
+              <span class="cmp-mode-subtag discord">📁 Auto-Opens Folder (No Comp Add)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- AE Comp Integration Sub-options (only shown for AE mode) -->
+        <div id="cmpAeOptions" class="cmp-sub-panel">
+          <div class="cmp-opt-title">Composition Action:</div>
+          <div class="cmp-toggle-row">
+            <label class="cmp-radio-label">
+              <input type="radio" name="cmpAddType" value="replace" checked />
+              <span>Replace selected layer (keep effects)</span>
+            </label>
+            <label class="cmp-radio-label">
+              <input type="radio" name="cmpAddType" value="new" />
+              <span>Add as new layer on top</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Discord Reassurance Note (only shown for Discord mode) -->
+        <div id="cmpDiscordOptions" class="cmp-sub-panel hidden">
+          <div class="cmp-discord-note">
+            <span style="font-size:14px;line-height:1">ℹ️</span>
+            <span>File size will be strictly under 20MB. When finished, its folder will open automatically so you can drag-and-drop into Discord.</span>
+          </div>
+        </div>
+
+        <!-- Start Button -->
+        <button class="cmp-btn-start" id="cmpBtnStart" disabled style="margin-top:10px">
+          ▶ Compress for After Effects
+        </button>
+
+        <!-- Progress Card -->
+        <div id="cmpProgressCard" class="cmp-progress-card hidden">
+          <div class="cmp-prog-header">
+            <span id="cmpProgStatus">Encoding video...</span>
+            <span id="cmpProgPercent">0%</span>
+          </div>
+          <div class="cmp-bar-wrap">
+            <div id="cmpProgressBar" class="cmp-bar-fill"></div>
+          </div>
+          <div class="cmp-prog-stats">
+            <span id="cmpProgSpeed">Speed: --</span>
+            <span id="cmpProgEta">ETA: --</span>
+          </div>
+          <button class="btn-xs cmp-btn-cancel" id="cmpBtnCancel">Cancel</button>
+        </div>
+
+        <!-- Result Card -->
+        <div id="cmpResultCard" class="cmp-result-card hidden">
+          <div class="cmp-result-icon">✓</div>
+          <div class="cmp-result-title" id="cmpResultTitle">Compression Complete!</div>
+          <div id="cmpResultStats" class="cmp-result-sub">Saved 92% file size</div>
+          <div class="cmp-result-actions">
+            <button class="btn-sm" id="cmpBtnOpenFolder">📁 Open Folder</button>
+            <button class="btn-sm" id="cmpBtnPlay">▶ Play Video</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= DOWNGRADER VIEW ================= -->
+      <div id="tab-downgrader" class="page hidden">
+        <button class="backbtn" id="backDowngrader"><svg><use href="#i-back"/></svg>Downgrader</button>
+
+        <!-- Source Selection Tabs -->
+        <div class="cmp-source-tabs">
+          <button class="cmp-tab active" id="dgTabProject">📂 Current Project</button>
+          <button class="cmp-tab" id="dgTabFile">📁 From PC (.aep / .ffx)</button>
+        </div>
+
+        <!-- Selected Project Card -->
+        <div id="dgProjectCard" class="cmp-card">
+          <div class="cmp-card-head">
+            <span class="cmp-card-title">Active AE Project</span>
+            <button class="btn-xs" id="dgRefreshProject" title="Refresh project info">↻ Refresh</button>
+          </div>
+          <div id="dgProjectInfo" class="cmp-info-text">
+            <span class="text-dim">Checking active project...</span>
+          </div>
+        </div>
+
+        <!-- External File Drop Zone Card -->
+        <div id="dgFileCard" class="cmp-card hidden">
+          <div class="cmp-dropzone" id="dgDropZone">
+            <input type="file" id="dgFileInput" accept=".aep,.ffx" style="display:none" />
+            <div class="cmp-drop-icon">📥</div>
+            <div class="cmp-drop-title">Drop .aep or .ffx here or <span class="cmp-link">Browse</span></div>
+            <div class="cmp-drop-sub">Compatible with CC 2017 - 2026</div>
+          </div>
+          <div id="dgFileInfo" class="cmp-info-text hidden" style="margin-top:8px"></div>
+        </div>
+
+        <!-- Target AE Version -->
+        <div class="section-label">Target AE Version</div>
+        <div class="dg-select-wrap">
+          <select id="dgTargetYear" class="cmp-select" style="width:100%;font-size:12px;padding:7px 10px;background:#1a1c24;border:1px solid rgba(255,255,255,0.12);color:#fff;border-radius:6px;">
+            <option value="2022" selected>After Effects 2022 (v19) - Recommended</option>
+            <option value="2020">After Effects 2020 (v17)</option>
+            <option value="2021">After Effects 2021 (v18)</option>
+            <option value="2019">After Effects 2019 (CC 2019)</option>
+            <option value="2023">After Effects 2023 (v23)</option>
+            <option value="2024">After Effects 2024 (v24)</option>
+          </select>
+        </div>
+
+        <!-- Start Button -->
+        <button class="cmp-btn-start" id="dgBtnStart" style="margin-top:12px">
+          ▶ Downgrade Project
+        </button>
+
+        <!-- Result Card -->
+        <div id="dgResultCard" class="cmp-result-card hidden">
+          <div class="cmp-result-icon">✓</div>
+          <div class="cmp-result-title" id="dgResultTitle">Downgrade Complete!</div>
+          <div id="dgResultSub" class="cmp-result-sub">Project saved to directory</div>
+          <div class="cmp-result-actions">
+            <button class="btn-sm" id="dgBtnOpenFolder">📁 Open in Folder</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-settings" class="page hidden">
+      <button class="backbtn" id="back"><svg><use href="#i-back"/></svg>Settings</button>
+
+      <div class="label">Automation &amp; Backup</div>
+      <div class="card list">
+        <label class="opt" title="Automatically start tracking when working on a project.">
+          <span>Auto Timer</span>
+          <span class="switch"><input type="checkbox" id="sAutoTimer"><span class="track"><span class="knob"></span></span></span>
+        </label>
+        <label class="opt" title="Automatically save timestamped backup snapshots to _Backups folder.">
+          <span>Auto Backup</span>
+          <span class="switch"><input type="checkbox" id="sAutoBackup"><span class="track"><span class="knob"></span></span></span>
+        </label>
+        <div class="opt" id="rowBackupMins" title="How often to automatically save a backup snapshot.">
+          <span>Backup interval</span>
+          <select id="sBackupMins" class="opt-select">
+            <option value="5">Every 5 min</option>
+            <option value="10">Every 10 min</option>
+            <option value="15" selected>Every 15 min</option>
+            <option value="20">Every 20 min</option>
+            <option value="30">Every 30 min</option>
+            <option value="60">Every 60 min</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="label">Auto Version Save</div>
+      <div class="card list">
+        <label class="opt" title="Automatically save numbered versions (name_v001.aep ...) to a _Versions folder.">
+          <span>Auto Version Save</span>
+          <span class="switch"><input type="checkbox" id="sAutoVersion"><span class="track"><span class="knob"></span></span></span>
+        </label>
+        <div class="opt" id="rowVersionMins" title="How often to save a new version.">
+          <span>Version interval</span>
+          <select id="sVersionMins" class="opt-select">
+            <option value="5">Every 5 min</option>
+            <option value="10">Every 10 min</option>
+            <option value="15">Every 15 min</option>
+            <option value="30" selected>Every 30 min</option>
+            <option value="60">Every 60 min</option>
+          </select>
+        </div>
+        <div class="opt" title="Older versions are deleted automatically. Choose All to keep everything.">
+          <span>Keep last</span>
+          <select id="sVersionKeep" class="opt-select">
+            <option value="10">10 versions</option>
+            <option value="25" selected>25 versions</option>
+            <option value="50">50 versions</option>
+            <option value="0">All</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="label">Panel size</div>
+      <div class="seg" id="sizeSeg">
+        <button data-size="normal">Normal</button>
+        <button data-size="small">Small</button>
+        <button data-size="large">Large</button>
+        <button data-size="auto">Fit</button>
+      </div>
+
+      <div class="label">Theme</div>
+      <div class="themes" id="themeGrid"></div>
+
+      <div class="label">Animations</div>
+      <div class="card list">
+        <label class="opt"><span>Enable animations</span><span class="switch"><input type="checkbox" id="aMaster"><span class="track"><span class="knob"></span></span></span></label>
+        <label class="opt sub"><span>Page transitions</span><span class="switch"><input type="checkbox" id="aEntrance"><span class="track"><span class="knob"></span></span></span></label>
+        <label class="opt sub"><span>Click ripple</span><span class="switch"><input type="checkbox" id="aRipple"><span class="track"><span class="knob"></span></span></span></label>
+        <label class="opt sub"><span>Hover &amp; press effects</span><span class="switch"><input type="checkbox" id="aHover"><span class="track"><span class="knob"></span></span></span></label>
+        <label class="opt sub"><span>Timer glow &amp; pulse</span><span class="switch"><input type="checkbox" id="aGlow"><span class="track"><span class="knob"></span></span></span></label>
+      </div>
+
+      <div class="label">Animation speed</div>
+      <div class="seg" id="speedSeg">
+        <button data-speed="slow">Slow</button>
+        <button data-speed="normal">Normal</button>
+        <button data-speed="fast">Fast</button>
+      </div>
+
+      <button class="resetbtn" id="resetSettings">Reset to defaults</button>
+    </div>
+  </div>
+
+  <div id="offline" class="offline hidden"></div>
+</div>
+<script src="js/discord.js"></script>
+<script src="js/main.js"></script>
+  <script src="js/compressor.js"></script>
+  <script src="js/downgrader.js"></script>
+</body>
+</html>

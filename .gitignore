@@ -1,0 +1,10 @@
+# Large binaries (exceeds GitHub 100MB limit)
+bin/ffmpeg.exe
+bin/ffmpeg
+*.exe
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
