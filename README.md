@@ -2,6 +2,10 @@
 
 **QuickFlow** is a lightweight, fast Adobe After Effects CEP extension built for editors and motion designers. It combines everyday layer/keyframe tools, a built-in project work timer, an offline GPU video compressor, an `.aep`/`.ffx` downgrader, and Discord Rich Presence in one compact panel.
 
+<p align="center">
+  <img src="assets/preview.png" alt="QuickFlow Panel Preview" width="300">
+</p>
+
 ---
 
 ## Features
